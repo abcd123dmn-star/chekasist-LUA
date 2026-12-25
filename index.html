@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#fbf6f1">
-<title>Like Dry Clean · Asistencia</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%237c9fc9'/><text x='50' y='69' text-anchor='middle' font-size='36' font-weight='800' font-family='Arial,sans-serif' fill='%23ffffff'>LDC</text></svg>">
-<script>try{if(localStorage.getItem('ldc-theme')==='dark')document.documentElement.classList.add('theme-dark');}catch(e){}</script>
+<title>Telas LUA · Asistencia</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%238a6fc2'/><text x='50' y='69' text-anchor='middle' font-size='36' font-weight='800' font-family='Arial,sans-serif' fill='%23ffffff'>LUA</text></svg>">
+<script>try{if(localStorage.getItem('lua-theme')==='dark')document.documentElement.classList.add('theme-dark');}catch(e){}</script>
 <style>
   :root{
     --bg:#fbf6f1; --bg2:#fffdfb; --panel:#ffffff; --panel2:#fbf3ec; --panel3:#f5e9df;
@@ -35,8 +35,8 @@
   /* ---------- appbar ---------- */
   .appbar{padding:14px 16px 10px}
   .appbar-inner{display:flex;align-items:center;gap:11px}
-  .logo{width:42px;height:42px;flex:0 0 auto;display:grid;place-items:center;font-size:14px;font-weight:900;color:#fff;letter-spacing:-.3px;text-shadow:0 1px 2px rgba(40,70,110,.35);
-    background:linear-gradient(135deg,#7c9fc9,#4f769f);border-radius:13px;box-shadow:0 6px 16px rgba(79,118,159,.35)}
+  .logo{width:42px;height:42px;flex:0 0 auto;display:grid;place-items:center;font-size:14px;font-weight:900;color:#fff;letter-spacing:-.3px;text-shadow:0 1px 2px rgba(70,40,110,.35);
+    background:linear-gradient(135deg,#b79ce6,#7c5cbf);border-radius:13px;box-shadow:0 6px 16px rgba(124,92,191,.35)}
   .ttl{flex:1;min-width:0}
   .ttl b{display:block;font-size:14px;font-weight:800;letter-spacing:.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ttl span{display:block;font-size:11px;color:var(--muted)}
@@ -288,7 +288,7 @@
       radial-gradient(600px 340px at 100% 0%, rgba(96,165,250,.10), transparent 55%),
       var(--bg);
   }
-  .theme-dark .logo{background:linear-gradient(135deg,#4f8fc0,#1f4e79);box-shadow:0 6px 16px rgba(79,143,192,.35)}
+  .theme-dark .logo{background:linear-gradient(135deg,#8b6cd1,#4b2f86);box-shadow:0 6px 16px rgba(124,92,191,.35)}
   .theme-dark .themebtn{box-shadow:none}
   .theme-dark .branchNav{background:rgba(12,11,14,.88)}
   .theme-dark .branchNav::after{background:linear-gradient(90deg,transparent,rgba(12,11,14,.92))}
@@ -330,8 +330,8 @@
 <body>
 
 <header class="appbar"><div class="wrap appbar-inner">
-  <div class="logo">LDC</div>
-  <div class="ttl"><b>Like Dry Clean</b><span id="sello">Control de asistencia</span></div>
+  <div class="logo">LUA</div>
+  <div class="ttl"><b>Telas LUA</b><span id="sello">Control de asistencia</span></div>
   <div class="period" id="periodoChip">—</div>
   <button class="themebtn" id="themeBtn" aria-label="Cambiar tema">🌙</button>
 </div></header>
@@ -359,7 +359,7 @@ window.__DATOS__ = null; /* datos-inline */
 let DATA=null, DAYS=[], BRANCHES=[], EMPLOYEES=[], branchById={}, empById={}, DEFAULT_STARTS={}, ORIGINAL_COLORS={};
 let state=null;
 let theme='light';
-const THEME_KEY='ldc-theme';
+const THEME_KEY='lua-theme';
 const PASTEL = {'378':'#b35f68','ORGANO':'#a8783a','HUERTAS':'#3f8663','POLANCO':'#7565b8','FRESNO':'#3f7f9c','8 DE JULIO':'#2f8f86'};
 
 function aplicarDatos(d){
@@ -378,9 +378,9 @@ function applyBranchColors(t){
 function iniciarEstado(){
   state = { branch:'ALL', day:'all', tab:'personal', view:'asist', grace:15, starts:Object.assign({}, DEFAULT_STARTS) };
   try{
-    const _s = JSON.parse(localStorage.getItem('ldc-starts')||'null');
+    const _s = JSON.parse(localStorage.getItem('lua-starts')||'null');
     if(_s) Object.assign(state.starts, _s);
-    const _g = localStorage.getItem('ldc-grace');
+    const _g = localStorage.getItem('lua-grace');
     if(_g!=null) state.grace = +_g;
   }catch(e){}
   const _hash = decodeURIComponent((location.hash||'').replace(/^#/,''));
@@ -426,7 +426,7 @@ function timeOptions(cur){
 function titleCase(s){ return s.toLowerCase().replace(/(^|\s)([a-záéíóúñü])/g,(m,a,b)=>a+b.toUpperCase()); }
 function initials(name){ const p=name.trim().split(/\s+/); return (p[0][0]+(p[1]?p[1][0]:'')).toUpperCase(); }
 function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function savePrefs(){ try{ localStorage.setItem('ldc-starts', JSON.stringify(state.starts)); localStorage.setItem('ldc-grace', String(state.grace)); }catch(e){} }
+function savePrefs(){ try{ localStorage.setItem('lua-starts', JSON.stringify(state.starts)); localStorage.setItem('lua-grace', String(state.grace)); }catch(e){} }
 
 /* ---------- model ---------- */
 function statusOf(rec, start, grace){
@@ -810,7 +810,7 @@ $('#themeBtn').onclick=()=>{
 };
 
 /* ---------- carga de datos ---------- */
-const CACHE_KEY='ldc-datos';
+const CACHE_KEY='lua-datos';
 const REFRESCO_MS=15*60*1000;
 let ultimaCarga=0;
 
